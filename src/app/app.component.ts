@@ -1,22 +1,56 @@
 import { Component } from '@angular/core';
-//import './training';
+import './training';
 import { Color } from '../enums/Color';
 import { Collection } from './collection';
+import { IProgramms } from '../interfaces/IProgramms';
+import { FormsModule } from '@angular/forms';
+import { RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
 
-  companyName: string = 'РУМТИБЕТ'
+  companyName: string = 'РУМТИБЕТ';
+  selectedLocation: string = '';
+  inputDate: string = '';
+  selectedMembers: string = '';
+  displayValue: string = '';
+  numberClicker: number = 0;
+  isClickerVisible: boolean = true;
+  liveText: string = '';
+  isLoading: boolean = true;
+  intervalId: number | null = null;
+
+  programms: IProgramms[] = [
+    {
+      id: 1,
+      title: 'Опытный гид',
+      iconPath: 'images/guide-icon.svg',
+      description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.', 
+    },
+    {
+      id: 2,
+      title: 'Безопасный поход',
+      iconPath: 'images/safety-icon.svg',
+      description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.', 
+    },
+    {
+      id: 3,
+      title: 'Лояльные цены',
+      iconPath: 'images/price-icon.svg',
+      description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.', 
+    }
+  ]
 
   constructor() {
     this.saveLastVisit();
     this.saveVisitCount();
     this.testCollection();
+    this.startLoading();
   }
   
   isColorSelected(color: Color): boolean {
@@ -48,5 +82,49 @@ export class AppComponent {
     const products: Collection<string> = new Collection<string>(['apple', 'banana', 'cherry']);
     products.replaceElement('apple', 'pine');
     products.deleteCertainElement('cherry');
+  }
+
+  findProgramm(): boolean {
+   return (!this.selectedLocation || !this.inputDate || !this.selectedMembers);
+  }
+
+  addNumber(): void {
+    this.numberClicker += 1;
+  }
+
+  subtractNumber(): void {
+    if (this.numberClicker > 0) {
+      this.numberClicker -= 1;
+    }
+  }
+
+  disableBtn(): boolean {
+    return(this.numberClicker === 0); 
+  }
+
+  showDate(): void {
+   this.intervalId = setInterval(() => {
+      this.displayValue = new Date().toString();
+    }, 1000)
+  }
+
+  showClicker(): void {
+    if (this.intervalId !== null) {
+      clearInterval(this.intervalId);
+      this.intervalId = null;
+      this.displayValue = this.numberClicker.toString()
+    } else {
+      this.displayValue = this.numberClicker.toString();
+    }
+  }
+
+  showTask(): void {
+    this.isClickerVisible = !this.isClickerVisible;
+  }
+
+  startLoading(): void {
+    setTimeout(() => {
+      this.isLoading = false;
+    },2000)
   }
 }
