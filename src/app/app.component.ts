@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import './training';
 import { Color } from '../enums/Color';
 import { Collection } from './collection';
-import { IProgramms } from '../interfaces/IProgramms';
+import { IProgramm } from '../interfaces/IProgramms';
 import { FormsModule } from '@angular/forms';
 import { RouterLinkActive } from '@angular/router';
 
@@ -20,28 +20,29 @@ export class AppComponent {
   selectedMembers: string = '';
   displayValue: string = '';
   numberClicker: number = 0;
-  isClickerVisible: boolean = true;
+  isTaskFiveVisible: boolean = true;
   liveText: string = '';
   isLoading: boolean = true;
   intervalId: number | null = null;
+  IMAGES_PATH: string = 'images/';
 
-  programms: IProgramms[] = [
+  programms: IProgramm[] = [
     {
       id: 1,
       title: 'Опытный гид',
-      iconPath: 'images/guide-icon.svg',
+      iconPath: `${this.IMAGES_PATH}guide-icon.svg`,
       description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.', 
     },
     {
       id: 2,
       title: 'Безопасный поход',
-      iconPath: 'images/safety-icon.svg',
+      iconPath: `${this.IMAGES_PATH}safety-icon.svg`,
       description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.', 
     },
     {
       id: 3,
       title: 'Лояльные цены',
-      iconPath: 'images/price-icon.svg',
+      iconPath: `${this.IMAGES_PATH}price-icon.svg`,
       description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.', 
     }
   ]
@@ -88,17 +89,17 @@ export class AppComponent {
    return (!this.selectedLocation || !this.inputDate || !this.selectedMembers);
   }
 
-  addNumber(): void {
+  incrementCounter(): void {
     this.numberClicker += 1;
   }
 
-  subtractNumber(): void {
+  decrementCounter(): void {
     if (this.numberClicker > 0) {
       this.numberClicker -= 1;
     }
   }
 
-  disableBtn(): boolean {
+  isBtnDisabled(): boolean {
     return(this.numberClicker === 0); 
   }
 
@@ -112,14 +113,13 @@ export class AppComponent {
     if (this.intervalId !== null) {
       clearInterval(this.intervalId);
       this.intervalId = null;
-      this.displayValue = this.numberClicker.toString()
-    } else {
-      this.displayValue = this.numberClicker.toString();
-    }
+    } 
+
+    this.displayValue = this.numberClicker.toString();
   }
 
   showTask(): void {
-    this.isClickerVisible = !this.isClickerVisible;
+    this.isTaskFiveVisible = !this.isTaskFiveVisible;
   }
 
   startLoading(): void {

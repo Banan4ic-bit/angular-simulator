@@ -15,11 +15,11 @@
     <button class="main-button btn-white">Консультация</button>
   </div>
   <div class="container second-container">
-    @if (isClickerVisible) {
+    @if (isTaskFiveVisible) {
       <div class="clicker">
-        <button class="clicker-plus" (click)="addNumber()">+</button>
+        <button class="clicker-plus" (click)="incrementCounter()">+</button>
         <span class="clicker-number fs-18">{{ numberClicker }}</span>
-        <button class="clicker-minus" (click)="subtractNumber()" [disabled]="disableBtn()">-</button>
+        <button class="clicker-minus" (click)="decrementCounter()" [disabled]="isBtnDisabled()">-</button>
       </div>
         <button class="main-button btn-white" (click)="showTask()">Показать задачу 5</button>
     } @else {

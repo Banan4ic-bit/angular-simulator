@@ -1,4 +1,4 @@
-export interface IProgramms {
+export interface IProgramm {
   id: number;
   title: string;
   iconPath: string;
