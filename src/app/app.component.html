@@ -12,8 +12,22 @@
       <a>Блог</a>
       <a>Контакты</a>
     </nav>
-    <!-- ИСПРАВЛЕНО: Добавлен btn-white -->
     <button class="main-button btn-white">Консультация</button>
+  </div>
+  <div class="container second-container">
+    @if (activeWidget === 'clicker') {
+      <div class="clicker">
+        <button class="clicker-plus" (click)="incrementCounter()">+</button>
+        <span class="clicker-number fs-18">{{ numberClicker }}</span>
+        <button class="clicker-minus" (click)="decrementCounter()" [disabled]="isBtnDisabled()">-</button>
+      </div>
+        <button class="main-button btn-white" (click)="toggleWidget('date')">Показать задачу 5</button>
+    } @else {
+      <input [(ngModel)]="displayValue">
+      <button class="main-button btn-white" (click)="showDate()">Показать дату</button>
+      <button class="main-button btn-white" (click)="showClicker()">Показать кликер</button>
+      <button class="main-button btn-white" (click)="toggleWidget('clicker')">Показать задачу 4</button>
+    }
   </div>
 </header>
 
@@ -24,44 +38,131 @@
   </div>
   
   <div class="container banner-container">
-    <form class="banner-form">
-      <!-- Локация -->
-      <div class="form-group">
-        <div class="input-wrapper">
-          <select id="location" name="location" required>
-            <option value="" disabled selected hidden>Локация для тура</option>
-            <option value="mountains">Горы</option>
-            <option value="sea">Море</option>
-          </select>
-          <img src="/images/arrow_down-icon.svg" alt="arrow" class="icon-arrow">
+    @if (isLoading) {
+      <img src="/images/arrow-download-icon.svg" alt="Загрузка" class="loader-icon">
+    } @else {
+        <form class="banner-form">
+        <div class="form-group">
+          <div class="input-wrapper">
+            <select [(ngModel)]="selectedLocation" id="location" name="location" required>
+              <option value="" disabled hidden>Локация для тура</option>
+              <option value="mountains">Горы</option>
+              <option value="sea">Море</option>
+            </select>
+            <img src="/images/arrow_down-icon.svg" alt="arrow" class="icon-arrow">
+          </div>
+          <small>выберите из списка</small>
         </div>
-        <small>выберите из списка</small>
-      </div>
-      
-      <!-- Дата -->
-      <div class="form-group">
-        <div class="input-wrapper">
-          <input type="text" id="date" name="date" placeholder="Дата похода" onfocus="(this.type='date')" onblur="(this.type='text')" required>
-          <img src="/images/calendar-icon.svg" alt="calendar" class="icon-calendar">
+        
+        <div class="form-group">
+          <div class="input-wrapper">
+            <input [(ngModel)] ="inputDate" type="text" id="date" name="date" placeholder="Дата похода" onfocus="(this.type='date')" onblur="(this.type='text')" required>
+            <img src="/images/calendar-icon.svg" alt="calendar" class="icon-calendar">
+          </div>
+          <small>укажите дату</small>
         </div>
-        <small>укажите дату</small>
+
+        <div class="form-group">
+          <div class="input-wrapper">
+            <select [(ngModel)] ="selectedMembers" id="members" name="members" required>
+              <option value="" disabled hidden>Участники</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+            <img src="/images/arrow_down-icon.svg" alt="arrow" class="icon-arrow">
+          </div>
+          <small>выберите из списка</small>
+        </div>
+        <button [disabled]="findProgramm()" type="submit" class="main-button btn-dark">Найти программу</button>
+      </form>
+    }
+  </div>
+  <div class="container live-input">
+    <input [(ngModel)] = "liveText" class="live-input-field">
+    <p class="live-input-result">{{ liveText }}</p>
+  </div>
+</section>
+<section class="main-info">
+  <div class="container main-info-container">
+    <div class="images">
+      <div class="image-wrapper">
+        <img src="/images/mountain-photo.png" alt="Горный пейзаж">
       </div>
 
-      <!-- Участники -->
-      <div class="form-group">
-        <div class="input-wrapper">
-          <select id="members" name="members" required>
-            <option value="" disabled selected hidden>Участники</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-          </select>
-          <img src="/images/arrow_down-icon.svg" alt="arrow" class="icon-arrow">
-        </div>
-        <small>выберите из списка</small>
+      <div class="video-wrapper">
+        <img src="/images/video-preview.png" alt="Видео о походе">
+
+        <button class="play-button" type="button" aria-label="Воспроизвести видео">
+        </button>
       </div>
-      <button type="submit" class="main-button btn-dark">Найти программу</button>
-    </form>
+    </div>
+
+    <div class="main-info-content">
+      <span class="section-subtitle fs-24 yellow-color">
+        О нашем походе
+      </span>
+
+      <h2 class="fs-32">
+        Исследуйте все горные массивы мира вместе с нами
+      </h2>
+
+      <p class="fs-18">
+        Его корни уходят в один фрагмент классической латыни 45 года
+        н.э., то есть более двух тысячелетий назад. Ричард МакКлинток,
+        профессор латыни из колледжа Хэмпден-Сидней, штат Вирджиния,
+        взял одно из самых странных слов в Lorem Ipsum, "consectetur"
+        и занялся его поисками в классической латинской литературе.
+      </p>
+
+      <button class="main-button btn-dark" type="button">
+        Программа тура
+      </button>
+    </div>
+  </div>
+</section>
+<section class="offer">
+  <div class="container offer-container">
+    <div class="offer-content">
+      <span class="fs-24 yellow-color">
+        Наше предложение
+      </span>
+
+      <h2 class="fs-32">
+        Лучшие программы для тебя
+      </h2>
+
+      <p class="offer-description fs-18">
+        Его корни уходят в один фрагмент классической латыни 45 года
+        н.э., то есть более двух тысячелетий назад. Ричард МакКлинток,
+        профессор латыни из колледжа.
+      </p>
+
+      <div class="offer-programms">
+        @for (programm of programms; track programm.id) {
+          <div class="programm">
+            <div class="programm-icon">
+              <img [src]="programm.iconPath" alt="">
+          </div>
+            <div class="programm-content">
+              <h3 class="fs-18">{{ programm.title }}</h3>
+              <p class="fs-14">{{ programm.description }}</p>
+            </div>
+          </div>
+        }
+      </div>
+
+      <button class="main-button btn-dark" type="button">
+        Стоимость программ
+      </button>
+    </div>
+
+    <div class="offer-gallery">
+      <img src="/images/mountain-lake.png" alt="Отдых у горного озера">
+      <img src="/images/hiker-in-mountains.png" alt="Путешественник в горах">
+      <img src="/images/snowmobile-tour.png" alt="Снегоход в горах">
+      <img src="/images/mountain-landscape.png" alt="Горный пейзаж">
+    </div>
   </div>
 </section>
