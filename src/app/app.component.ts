@@ -20,7 +20,7 @@ export class AppComponent {
   selectedMembers: string = '';
   displayValue: string = '';
   numberClicker: number = 0;
-  isTaskFiveVisible: boolean = true;
+  activeWidget: 'date' | 'clicker' = 'clicker';
   liveText: string = '';
   isLoading: boolean = true;
   intervalId: number | null = null;
@@ -104,22 +104,24 @@ export class AppComponent {
   }
 
   showDate(): void {
-   this.intervalId = setInterval(() => {
+    if (this.intervalId === null) {
+      this.intervalId = setInterval(() => {
       this.displayValue = new Date().toString();
-    }, 1000)
+      }, 1000)
+    }
   }
 
   showClicker(): void {
     if (this.intervalId !== null) {
       clearInterval(this.intervalId);
       this.intervalId = null;
-    } 
-
+    }
+    
     this.displayValue = this.numberClicker.toString();
   }
 
-  showTask(): void {
-    this.isTaskFiveVisible = !this.isTaskFiveVisible;
+  toggleWidget(widget: 'date' | 'clicker'): void {
+    this.activeWidget = widget;
   }
 
   startLoading(): void {

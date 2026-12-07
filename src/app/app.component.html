@@ -15,18 +15,18 @@
     <button class="main-button btn-white">Консультация</button>
   </div>
   <div class="container second-container">
-    @if (isTaskFiveVisible) {
+    @if (activeWidget === 'clicker') {
       <div class="clicker">
         <button class="clicker-plus" (click)="incrementCounter()">+</button>
         <span class="clicker-number fs-18">{{ numberClicker }}</span>
         <button class="clicker-minus" (click)="decrementCounter()" [disabled]="isBtnDisabled()">-</button>
       </div>
-        <button class="main-button btn-white" (click)="showTask()">Показать задачу 5</button>
+        <button class="main-button btn-white" (click)="toggleWidget('date')">Показать задачу 5</button>
     } @else {
       <input [(ngModel)]="displayValue">
       <button class="main-button btn-white" (click)="showDate()">Показать дату</button>
       <button class="main-button btn-white" (click)="showClicker()">Показать кликер</button>
-      <button class="main-button btn-white" (click)="showTask()">Показать задачу 4</button>
+      <button class="main-button btn-white" (click)="toggleWidget('clicker')">Показать задачу 4</button>
     }
   </div>
 </header>
